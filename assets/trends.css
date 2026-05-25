@@ -1,0 +1,290 @@
+/* ============================================================
+   DIAL SYSTEM — trends.css
+   Phase 3: History & Trends screen styles
+   ============================================================ */
+
+/* --- HEADER ADJUSTMENTS FOR TRENDS PAGE ------------------- */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-link {
+  font-size: 13px;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+.back-link:hover { text-decoration: underline; }
+
+/* --- MAIN LAYOUT ------------------------------------------ */
+.trends-main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 32px;
+}
+
+/* --- SECTIONS --------------------------------------------- */
+.trends-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px 20px 24px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-label);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.section-title-row .section-title {
+  margin-bottom: 0;
+}
+
+/* --- LEGEND ----------------------------------------------- */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 3px;
+}
+
+/* --- LOADING / EMPTY -------------------------------------- */
+.loading-row {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+
+/* --- TODAY TIMELINE --------------------------------------- */
+.today-empty {
+  font-size: 14px;
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timeline-entry {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.timeline-entry:last-child { border-bottom: none; }
+
+.entry-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+.entry-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.entry-dials {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.entry-dial-badge {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.badge-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badge-value {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.badge-denom {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.entry-note {
+  font-size: 13px;
+  color: var(--text-body);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* --- WEEKLY SUMMARY --------------------------------------- */
+.weekly-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.weekly-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.weekly-col-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.weekly-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+.weekly-row:last-child { border-bottom: none; }
+
+.weekly-dim-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.weekly-value {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.weekly-denom {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 1px;
+}
+
+.weekly-no-data {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+
+.weekly-divider {
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
+}
+
+.weekly-change {
+  font-size: 11px;
+  margin-left: 6px;
+  font-weight: 500;
+}
+.weekly-change.up   { color: #e74c3c; }  /* higher = more intense */
+.weekly-change.down { color: #27ae60; }
+.weekly-change.same { color: var(--text-muted); }
+
+/* Energy: higher is better — flip arrow meaning */
+.energy-change.up   { color: #27ae60; }
+.energy-change.down { color: #e74c3c; }
+
+/* --- CHART AREA ------------------------------------------- */
+.chart-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.chart-wrap canvas {
+  width: 100% !important;
+  height: 220px !important;
+}
+
+.chart-empty {
+  font-size: 14px;
+  color: var(--text-muted);
+  padding: 40px 0;
+  text-align: center;
+}
+
+.chart-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* --- FOOTER ----------------------------------------------- */
+.trends-footer {
+  padding: 20px 0 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.export-link {
+  font-size: 13px;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+.export-link:hover { text-decoration: underline; }
+
+/* --- RESPONSIVE ------------------------------------------- */
+@media (max-width: 699px) {
+  .trends-section {
+    padding: 16px 14px 20px;
+  }
+
+  .chart-wrap canvas {
+    height: 180px !important;
+  }
+
+  .weekly-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .weekly-divider { display: none; }
+
+  .entry-dials { gap: 8px; }
+
+  .badge-value { font-size: 16px; }
+}

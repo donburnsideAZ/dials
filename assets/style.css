@@ -1,0 +1,415 @@
+/* ============================================================
+   DIAL SYSTEM — style.css
+   TPC / db design language, light mode
+   ============================================================ */
+
+/* --- RESET & BASE ------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:    #4a9eff;
+  --orange:  #e67e22;
+  --green:   #2ecc71;
+  --blue-muted:   rgba(74,158,255,0.35);
+  --orange-muted: rgba(230,126,34,0.35);
+  --green-muted:  rgba(46,204,113,0.35);
+  --blue-track:   rgba(74,158,255,0.13);
+  --orange-track: rgba(230,126,34,0.13);
+  --green-track:  rgba(46,204,113,0.13);
+
+  --bg-page:  #ffffff;
+  --bg-card:  #f8f8f8;
+  --border:   #e0e0e0;
+  --border-input: #cccccc;
+
+  --text-primary:   #000000;
+  --text-body:      #333333;
+  --text-label:     #555555;
+  --text-muted:     #888888;
+
+  --radius-card: 8px;
+  --radius-btn:  6px;
+
+  --font: 'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-page);
+  color: var(--text-body);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* --- COLOR HELPERS ----------------------------------------- */
+.pressure-color       { color: var(--blue); }
+.friction-color       { color: var(--orange); }
+.energy-color         { color: var(--green); }
+.pressure-color-muted { color: var(--blue-muted); }
+.friction-color-muted { color: var(--orange-muted); }
+.energy-color-muted   { color: var(--green-muted); }
+
+/* --- HEADER ------------------------------------------------ */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.app-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-label);
+}
+
+/* --- MOBILE NAV ARROWS ------------------------------------ */
+.mobile-nav {
+  display: none;
+  gap: 8px;
+}
+
+.nav-arrow {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  color: var(--text-label);
+  font-size: 16px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, color 0.15s;
+}
+.nav-arrow:hover { border-color: var(--blue); color: var(--blue); }
+.nav-arrow:disabled { opacity: 0.3; cursor: default; }
+
+/* --- CARDS CONTAINER -------------------------------------- */
+.cards-container {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+}
+
+/* --- DIAL CARD -------------------------------------------- */
+.dial-card {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.card-prev {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* --- LEVEL BUTTONS ---------------------------------------- */
+.level-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.level-btn {
+  flex: 1;
+  padding: 7px 0;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-btn);
+  background: var(--bg-page);
+  color: var(--text-label);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+.level-btn:hover {
+  border-color: #aaa;
+}
+
+/* Active states per dimension */
+[data-dial="pressure"] .level-btn.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+[data-dial="friction"] .level-btn.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+[data-dial="energy"] .level-btn.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+/* --- DIAL CANVAS AREA ------------------------------------- */
+.dial-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dial-canvas {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  display: block;
+}
+
+/* --- VALUE DISPLAY ---------------------------------------- */
+.value-display {
+  text-align: center;
+  line-height: 1;
+}
+
+.value-number {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.value-denom {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+/* --- NOTE SECTION ----------------------------------------- */
+.note-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.note-label {
+  font-size: 12px;
+  color: var(--text-label);
+  font-weight: 500;
+}
+
+.note-input {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text-body);
+  background: var(--bg-page);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-btn);
+  padding: 10px 12px;
+  resize: none;
+  line-height: 1.5;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+.note-input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+.note-input::placeholder { color: var(--text-muted); }
+
+/* --- SAVE BUTTON ------------------------------------------ */
+.save-btn {
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 11px 24px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+.save-btn:hover  { background: #3a8eef; }
+.save-btn:active { transform: scale(0.97); }
+
+/* --- DOT INDICATORS --------------------------------------- */
+.dot-indicators {
+  display: none;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 0 8px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border-input);
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.dot.active { background: var(--blue); }
+
+/* --- DESKTOP BOTTOM BAR ----------------------------------- */
+.bottom-bar {
+  border-top: 1px solid var(--border);
+  padding: 20px 0 24px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.timestamp {
+  font-size: 13px;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.trends-link {
+  font-size: 13px;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+.trends-link:hover { text-decoration: underline; }
+
+/* --- TOAST ------------------------------------------------ */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--text-body);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 100;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --- RESPONSIVE: MOBILE (< 700px) ------------------------- */
+@media (max-width: 699px) {
+
+  #app { padding: 0 12px; overflow: hidden; }
+
+  .mobile-nav { display: flex; }
+  .desktop-only { display: none !important; }
+
+  .cards-container {
+    /* Single-card swipe layout */
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    gap: 0;
+  }
+
+  .dial-card {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+    padding: 20px 16px 24px;
+  }
+
+  .dial-card.active {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .dial-card.prev {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dot-indicators { display: flex; }
+
+  .mobile-last-only { display: none; }
+  .dial-card[data-index="2"].active .mobile-last-only { display: flex; }
+
+  .level-btn { font-size: 13px; padding: 10px 0; }
+
+  .value-number { font-size: 48px; }
+
+  .dial-canvas { max-width: 240px; }
+
+  /* Mobile note section inside energy card */
+  .note-section.mobile-last-only {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .save-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+  }
+}
+
+/* --- RESPONSIVE: TABLET tweak ----------------------------- */
+@media (min-width: 700px) {
+  .mobile-last-only { display: none !important; }
+}
+
+/* --- HEADER RIGHT (logout + mobile nav together) ---------- */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logout-link {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.logout-link:hover { color: var(--text-label); }

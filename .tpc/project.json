@@ -1,0 +1,13 @@
+{
+  "name": "dials",
+  "main_file": "main.py",
+  "description": "Imported from dials",
+  "python_version": "3.12",
+  "created": "2026-05-22T12:57:59.627112",
+  "github_repo": "https://github.com/donburnsideAZ/dials.git",
+  "icon_path": null,
+  "snapshot_limit": 10,
+  "ignore_patterns": [],
+  "project_type": "folder",
+  "launch_command": null
+}
